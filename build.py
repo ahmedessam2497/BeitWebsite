@@ -3,7 +3,7 @@ Edit pages in src/pages/*.html and shared parts below; this writes the .html fil
 import re, glob, os
 
 # Your live address, e.g. 'https://beithend.com' (used for link previews on WhatsApp/social). Leave '' until known.
-SITE_URL = ''
+SITE_URL = 'https://www.beiteg.com'
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 # key, English, Arabic, file, hero image, subtitle
