@@ -5,32 +5,47 @@
   <svg class="float-art" data-speed="0.1" viewBox="{{VB:art-tray}}"><use href="#art-tray"/></svg>
   <div class="book__grid">
     <div>
-      <p class="ar-title rv" style="color:var(--peach)">أوضتك جاهزة… والنور منوّر</p>
       <span class="label rv">Stay with us</span>
-      <h2 class="title split" data-split>Your room is ready. <em>The light is on.</em></h2>
+      <h2 class="title split" data-split>Your room is ready.</h2>
+      <span class="lamp lamp--book" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#icon-lamp"/></svg></span>
+      <p class="book__price rv">{{G:price}}</p>
+      <p class="ar-sub book__ar rv">دايمًا في كرسي زيادة</p>
       <p class="lead rv">Choose your dates and you will be taken to our secure booking page to see live availability and confirm your stay.</p>
     </div>
     <form class="book__form rv" id="bookForm">
-      <label class="field"><span>Arrival · الوصول</span><input type="date" name="in" required></label>
-      <label class="field"><span>Departure · المغادرة</span><input type="date" name="out" required></label>
-      <label class="field"><span>Guests · عدد الضيوف</span>
+      <label class="field"><span>Arrival</span><input type="date" name="in" required></label>
+      <label class="field"><span>Departure</span><input type="date" name="out" required></label>
+      <label class="field"><span>Guests</span>
         <select name="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></label>
-      <label class="field"><span>Room · الأوضة</span>
+      <label class="field"><span>Room</span>
         <select name="room" id="roomSelect"><option>Any room</option></select></label>
-      <button class="btn btn--light" type="submit">Check availability <span class="ar-inline">شوف المتاح</span> <svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <button class="btn btn--light" type="submit">Check availability <svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
       <p class="book__note">Bookings are handled securely by Cloudbeds.</p>
     </form>
   </div>
+</section>
+
+<section class="info" id="good-to-know">
+  <header class="info__head"><span class="label rv">Good to know</span><h2 class="title split" data-split>Before you stay</h2></header>
+  <div class="info__grid">
+    <div class="info__card info__times rv">
+      <div><span class="info__k">Check-in</span><span class="info__v">{{G:checkin}}</span></div>
+      <div><span class="info__k">Check-out</span><span class="info__v">{{G:checkout}}</span></div>
+      <p class="info__price">{{G:price}}</p>
+    </div>
+    <div class="info__card rv" style="transition-delay:.08s"><h3>In every room</h3><ul>{{G:room_amenities}}</ul><a class="link" href="rooms.html">See the rooms <span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="info__card rv" style="transition-delay:.16s"><h3>Around the house</h3><ul>{{G:house_amenities}}</ul></div>
+    <div class="info__card rv" style="transition-delay:.24s"><h3>House rules</h3><ul>{{G:rules}}</ul></div>
+  </div>
+  {{G:reviews}}
 </section>
 
 <section class="visit has-deco">
   <svg class="deco" data-speed="-0.08" style="right:-8%;top:-20%;width:clamp(280px,28vw,460px);transform:rotate(-10deg)" viewBox="{{VB:line-tray}}" aria-hidden="true"><use href="#line-tray"/></svg>
   <svg class="deco" data-speed="0.06" style="left:-2%;bottom:-12%;width:clamp(120px,10vw,170px);transform:rotate(12deg)" viewBox="{{VB:line-hudhud}}" aria-hidden="true"><use href="#line-hudhud"/></svg>
   <div class="visit__grid">
-    <div class="visit__col rv"><span class="ar">العنوان</span><h3>Find us</h3><p>[Street address]<br>Cairo, Egypt</p><a class="link" href="#" data-ph>Get directions <span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></div>
-    <div class="visit__col rv" style="transition-delay:.1s"><span class="ar">كلّمنا</span><h3>Talk to us</h3><p>[+20 phone]<br>[email@beithend.com]</p><a class="link" href="#" data-ph>WhatsApp <span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></div>
-    <div class="visit__col rv" style="transition-delay:.2s"><span class="ar">قبل ما تيجي</span><h3>Before you arrive</h3><p>Tell us your arrival time and we will have the door open, the tea ready and the light on.</p></div>
+    <div class="visit__col rv"><h3>Find us</h3><p>{{C:address}}</p><a class="link" {{C:maps}}>Get directions <span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="visit__col rv" style="transition-delay:.1s"><h3>Talk to us</h3><p><a {{C:tel}}>{{C:phone}}</a><br><a {{C:mail}}>{{C:email}}</a></p><a class="link" href="contact.html">All contact details <span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="visit__col rv" style="transition-delay:.2s"><h3>Before you arrive</h3><p>Tell us your arrival time and we will have the door open, the tea ready and the light on.</p></div>
   </div>
 </section>
-
-{{NEXT:house}}

@@ -13,32 +13,35 @@
 
   /* ---------- Rooms content ---------- */
   const ROOMS = [
-    { id:'siwa', name:'Siwa', ar:'سيوة', region:'The oasis', regionAr:'الواحة', img:'siwa-bedroom',
+    { id:'siwa', guests:'', bed:'', size:'', name:'Siwa', ar:'سيوة', region:'The oasis', regionAr:'الواحة', img:'siwa-bedroom',
       short:'Lime-washed walls, cedar beams and the slow calm of the desert oasis.',
       text:'Inspired by the mud-brick houses of the Siwa oasis. Warm lime-washed walls, wooden ceiling beams, terracotta pottery and hand-woven rugs, with a freestanding bathtub for long, unhurried evenings.',
       feat:['Wooden ceiling beams','Freestanding bathtub','Walk-in shower','Hand-woven rugs & terracotta','Arched, filleted openings','Warm pendant lighting'],
       gallery:['siwa-bedroom','siwa-bedroom-tv-wall','siwa-bathroom'] },
-    { id:'alexandria', name:'Alexandria', ar:'إسكندرية', region:'The sea', regionAr:'البحر', img:'alexandria-bedroom',
+    { id:'alexandria', guests:'', bed:'', size:'', name:'Alexandria', ar:'إسكندرية', region:'The sea', regionAr:'البحر', img:'alexandria-bedroom',
       short:'Mediterranean blues, linen light and a living area made for slow mornings.',
       text:'A breath of the Mediterranean. Soft whites and sea blues, light wooden beams and linen curtains that let the light in. A separate living area invites slow mornings, and the bathroom is tiled in the colours of the coast.',
       feat:['Separate living area','Sea-blue tiled bathroom','Light wood ceiling beams','Linen curtains','Walk-in shower','Coastal colour palette'],
       gallery:['alexandria-bedroom','alexandria-living-area','alexandria-bedroom-tv-wall','alexandria-bathroom-vanity','alexandria-bathroom-wc'] },
-    { id:'cairo', name:'Cairo', ar:'القاهرة', region:'The old city', regionAr:'وسط البلد', img:'cairo-bedroom',
+    { id:'cairo', guests:'', bed:'', size:'', name:'Cairo', ar:'القاهرة', region:'The old city', regionAr:'وسط البلد', img:'cairo-bedroom',
       short:'Deep green panelling, vintage art and the soul of downtown Cairo.',
       text:'A love letter to old Cairo. Deep green wainscoting, burgundy accents, vintage art and an antique-style vanity. A curved lounge for conversation and a clawfoot tub framed by arches.',
       feat:['Curved lounge corner','Clawfoot bathtub','Vintage art & photographs','Green panelled walls','Writing & vanity desk','Arched niches'],
       gallery:['cairo-bedroom','cairo-lounge','cairo-vanity-desk','cairo-bathroom-vanity','cairo-bathroom-shower'] },
-    { id:'nubia', name:'Nubia', ar:'النوبة', region:'The south', regionAr:'الجنوب', img:'nubia-bedroom',
+    { id:'nubia', guests:'', bed:'', size:'', name:'Nubia', ar:'النوبة', region:'The south', regionAr:'الجنوب', img:'nubia-bedroom',
       short:'Woven textures, a beaded screen and the sun-warmed colours of the Nile’s south.',
       text:'Warm, generous and full of colour, like a Nubian home on the Nile. Woven rattan, a hand-beaded screen, terracotta and mustard tones, with a stone vessel basin in the bathroom.',
       feat:['Hand-beaded screen','Woven rattan details','Stone vessel basin','Round woven rug','Earthy terracotta tones','Walk-in shower'],
       gallery:['nubia-bedroom','nubia-bedroom-beaded-screen','nubia-bathroom'] },
-    { id:'delta', name:'Delta', ar:'الدلتا', region:'The green fields', regionAr:'الغيطان', img:'delta-bedroom',
+    { id:'delta', guests:'', bed:'', size:'', name:'Delta', ar:'الدلتا', region:'The green fields', regionAr:'الغيطان', img:'delta-bedroom',
       short:'Olive tones, warm wood and a glowing hearth, rooted in the fields of the Delta.',
       text:'Grounded in the green fields of the Nile Delta. Olive and earth tones, warm ribbed wood panelling lit from within, a fireplace wall, and twin stone basins beneath arched mirrors.',
       feat:['Fireplace wall','Ribbed wood panelling','Twin stone basins','Arched mirrors','Olive & earth palette','Woven pendant lighting'],
       gallery:['delta-bedroom','delta-bedroom-tv-wall','delta-bathroom'] }
   ];
+
+  // Room facts line: fill guests / bed / size above; empty values show as [placeholders]
+  const facts = r => `Sleeps ${r.guests || '[x]'} · ${r.bed || '[bed type]'} · ${r.size ? r.size + ' m²' : '[size] m²'}`;
 
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -52,11 +55,12 @@
   const lock = on => { root.style.overflow = on ? 'hidden' : ''; };
 
   /* ---------- Page transitions (arch of light) ---------- */
-  addEventListener('pageshow', e => { if (e.persisted) document.body.classList.remove('is-leaving'); });
+  addEventListener('pageshow', e => { if (e.persisted) document.body.classList.remove('is-leaving', 'is-fading'); });
+  try { sessionStorage.setItem('bh-welcomed', '1'); } catch (e) {}
   function leaveTo(href) {
     if (reduce) { location.href = href; return; }
-    document.body.classList.add('is-leaving');
-    setTimeout(() => { location.href = href; }, 720);
+    document.body.classList.add('is-fading');
+    setTimeout(() => { location.href = href; }, 320);
   }
 
   /* ---------- Menu ---------- */
@@ -114,7 +118,7 @@
       row.className = 'room-row' + (i === 0 ? ' is-active' : '');
       row.dataset.i = i; row.dataset.cursor = 'view';
       row.innerHTML = `<div><div class="room-row__thumb"><img src="${img(r.img)}" alt="${r.name} room" loading="lazy"></div>
-        <span class="region">${r.region} · ${r.regionAr}</span><h3>${r.name}<span class="ar">${r.ar}</span></h3><p>${r.short}</p>
+        <span class="region">${r.region}</span><h3>${r.name}</h3><p>${r.short}</p><span class="room-facts">${facts(r)}</span>
         <span class="link more">Discover <span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span></div>
         <span class="num">0${i + 1}</span>`;
       list.appendChild(row);
@@ -146,8 +150,8 @@
     dSl.scrollLeft = 0;
     $('#drawerRegion').textContent = `0${i + 1} · ${r.region}`;
     $('#drawerTitle').textContent = r.name;
-    $('#drawerAr').textContent = r.ar;
     $('#drawerText').textContent = r.text;
+    $('#drawerFacts').textContent = facts(r);
     $('#drawerFeat').innerHTML = r.feat.map(f => `<li>${f}</li>`).join('');
     $('#drawerBook').href = `stay.html?room=${encodeURIComponent(r.name)}`;
     $('.drawer__panel', drawer).scrollTop = 0;
@@ -362,7 +366,7 @@
   const form = $('#bookForm');
   if (form) {
     const sel = $('#roomSelect');
-    ROOMS.forEach(r => { const o = document.createElement('option'); o.value = r.name; o.textContent = `${r.name} · ${r.ar}`; sel.appendChild(o); });
+    ROOMS.forEach(r => { const o = document.createElement('option'); o.value = r.name; o.textContent = r.name; sel.appendChild(o); });
     const want = new URLSearchParams(location.search).get('room');
     if (want && ROOMS.some(r => r.name === want)) sel.value = want;
     const today = new Date().toISOString().slice(0, 10);
@@ -395,12 +399,14 @@
       clearInterval(fadeT); const from = bgm.volume, steps = 24; let i = 0;
       fadeT = setInterval(() => { i++; bgm.volume = Math.max(0, Math.min(1, from + (to - from) * i / steps)); if (i >= steps) { clearInterval(fadeT); done && done(); } }, ms / steps);
     };
-    const setUI = on => { soundBtn.classList.toggle('is-on', on); soundBtn.setAttribute('aria-pressed', on); soundBtn.setAttribute('aria-label', on ? 'Pause background music' : 'Play background music'); };
+    const toggles = $$('[data-sound-toggle]');
+    const setUI = on => { soundBtn.classList.toggle('is-on', on); soundBtn.setAttribute('aria-pressed', on); toggles.forEach(t => { t.classList.toggle('is-on', on); t.setAttribute('aria-pressed', on); }); soundBtn.setAttribute('aria-label', on ? 'Pause background music' : 'Play background music'); };
     const play = () => { bgm.volume = 0; const pr = bgm.play(); if (pr) pr.then(() => { setUI(true); fade(VOL, 1600); }).catch(() => setUI(false)); };
     const stop = () => { fade(0, 700, () => bgm.pause()); setUI(false); };
     const ready = () => {
       if (!soundBtn.hidden) return;
       soundBtn.hidden = false;
+      toggles.forEach(t => { t.disabled = false; t.addEventListener('click', () => soundBtn.click()); });
       const t = parseFloat(store.get(tKey())); if (t && t < bgm.duration) bgm.currentTime = t;
       if (store.get('bh-music') === 'on') {
         play(); // browsers may block this until the first tap; then we start on that tap

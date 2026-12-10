@@ -20,42 +20,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>try{if(sessionStorage.getItem("bh-welcomed"))document.documentElement.classList.add("welcomed")}catch(e){}</script>
 </head>
 <body class="page-{{PAGE}}">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{{SPRITE}}</svg>
 
 <!-- page transition: an arch of light that says “come in” -->
-<div class="curtain" aria-hidden="true"><div class="curtain__arch"></div><span class="curtain__ar">اتفضّل</span></div>
+<div class="curtain" aria-hidden="true"><div class="curtain__arch"></div><span class="curtain__ar">نورتونا</span></div>
 <div class="cursor" aria-hidden="true"><span>View</span></div>
 
 <!-- background music: one track per page in assets/audio (home, house, rooms, garden, gatherings, stay .mp3); falls back to ambience.mp3 -->
-<button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Play background music" hidden>
+<button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Listen to the house" hidden>
   <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <span class="sound__label"><span class="en">Sound</span> <span class="ar-inline">موسيقى</span></span>
+  <span class="sound__label"><span class="en">Listen to the house</span></span>
 </button>
 <audio id="bgm" src="assets/audio/{{TRACK}}.mp3" data-fallback="assets/audio/ambience.mp3" loop preload="metadata"></audio>
 
 <header class="nav" id="nav">
-  <button class="nav__menu" id="menuOpen" aria-label="Open menu"><span class="burger"><i></i><i></i></span><b>MENU <em class="ar-inline">القائمة</em></b></button>
+  <button class="nav__menu" id="menuOpen" aria-label="Open menu"><span class="burger"><i></i><i></i></span><b>MENU</b></button>
   <a class="nav__logo" href="index.html" aria-label="Beit Hend — home"><svg viewBox="{{VB:logo-beit-hend}}"><use href="#logo-beit-hend"/></svg></a>
-  <a class="btn btn--light nav__book" href="stay.html">Book now <span class="ar-inline">احجز</span></a>
+  <a class="btn btn--light nav__book" href="stay.html">Book now</a>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
   <button class="menu__close" id="menuClose"><span class="x"></span>CLOSE</button>
   <nav class="menu__links">
-    <a href="index.html"><small>00</small>Home<span class="ar">الرئيسية</span></a>
-    <a href="house.html"><small>01</small>The house<span class="ar">البيت</span></a>
-    <a href="rooms.html"><small>02</small>Rooms<span class="ar">الأوض</span></a>
-    <a href="garden.html"><small>03</small>The garden<span class="ar">الجنينة</span></a>
-    <a href="gatherings.html"><small>04</small>Gatherings<span class="ar">اللمّة</span></a>
-    <a href="stay.html"><small>05</small>Stay<span class="ar">خليك عندنا</span></a>
+    {{MENU}}
   </nav>
   <aside class="menu__side">
-    <p class="label">A light left on for you</p>
     <svg class="art" viewBox="{{VB:line-door}}"><use href="#line-door"/></svg>
-    <p class="ar">في بيت هند<br>دايمًا في كرسي زيادة</p>
   </aside>
 </div>
 

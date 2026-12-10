@@ -6,8 +6,7 @@
   <svg class="float-art a2" data-speed="0.14" viewBox="{{VB:line-tea}}"><use href="#line-tea"/></svg>
   <p class="ar-title rv">البيت بيتك</p>
   <span class="label rv">Welcome home</span>
-  <p class="fill" data-fill>Beit Hend is not a hotel that feels like a home. It is a home that happens to welcome guests. Five rooms, a garden, a pool, and a light left on for you.</p>
-  <p class="intro__ar rv">في بيت هند دايمًا في كرسي زيادة</p>
+  <p class="fill" data-fill>Beit Hend is not a hotel that feels like a home. It is a home that happens to welcome guests. Five rooms, a garden, a pool, and a home waiting for you.</p>
 </section>
 
 <section class="threshold" id="threshold">
@@ -20,8 +19,8 @@
       <div class="th__leaf l"><svg viewBox="{{VB:line-door}}" preserveAspectRatio="none"><use href="#line-door"/></svg><i class="knob"></i></div>
       <div class="th__leaf r"><svg viewBox="{{VB:line-door}}" preserveAspectRatio="none"><use href="#line-door"/></svg><i class="knob"></i></div>
     </div>
-    <div class="th__text t1" id="thT1"><span class="ar">في حد مستنّيك</span><p class="title">Someone is already<br>waiting for you.</p></div>
-    <div class="th__text t2" id="thT2"><span class="ar">اتفضّل… النور منوّر</span><p class="title">Come in.<br><em>The light is on.</em></p></div>
+    <div class="th__text t1" id="thT1"><p class="title">Someone is already<br>waiting for you.</p></div>
+    <div class="th__text t2" id="thT2"><p class="title">Come in.</p><span class="lamp lamp--lg" aria-hidden="true"><svg viewBox="0 0 40 60"><use href="#icon-lamp"/></svg></span></div>
     <div class="th__hint" id="thHint">Scroll to open</div>
   </div>
 </section>
@@ -32,21 +31,88 @@
   <div class="wave wave--top" style="color:var(--cream)">{{WAVE}}</div>
   <div class="house__grid">
     <div class="house__text">
-      <span class="label rv">The house <span class="ar-inline">البيت</span></span>
+      <span class="label rv">The house</span>
       <h2 class="title split" data-split>A home that is lived in, never staged.</h2>
-      <p class="ar-sub rv">بيت عايش… مش ديكور</p>
-      <p class="lead rv">Built around the rituals of everyday living and the quiet language of light, Beit Hend is small on purpose. Breakfast is shared, books are left open by the pool, and someone is always setting one more place at the table.</p>
-      <a class="link rv" href="#hend">Hend’s story <span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+      <p class="lead rv">Built around the rituals of everyday living and the quiet language of light, Beit Hend is small on purpose. Breakfast is shared, books are left open by the pool, and the lamps come on as the garden goes quiet.</p>
+      <a class="link rv" href="about.html">Hend’s story <span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
     </div>
     <figure class="house__img i1 px rv-mask" data-speed="-0.06"><img src="assets/img/garden-gate.jpg" alt="The arched wooden garden gate of Beit Hend" loading="lazy"></figure>
-    <figure class="house__img i2 px rv-mask" data-speed="-0.16"><img src="assets/img/nubia-entrance-walkway.jpg" alt="A shaded garden walkway with a hammock" loading="lazy"></figure>
     <figure class="house__img i3 px rv-mask" data-speed="0.08"><img src="assets/img/entrance-welcome-sign.jpg" alt="The entrance of Beit Hend at dusk" loading="lazy"></figure>
-    <figure class="house__img i4 px rv-mask" data-speed="-0.04"><img src="assets/img/nubia-entrance-tree-bench.jpg" alt="A bench wrapped around a tree in the garden" loading="lazy"></figure>
     <blockquote class="house__quote rv" data-speed="-0.08">
       <svg class="art" viewBox="{{VB:art-hudhud}}"><use href="#art-hudhud"/></svg>
       “Hend never fell in love with places. She fell in love with the way people lived inside them.”
     </blockquote>
   </div>
+</section>
+
+<section class="senses" id="senses">
+  <div class="wave wave--top" style="color:var(--peach)">{{WAVE}}</div>
+  <header class="senses__head">
+    <span class="label rv">Five senses</span>
+    <h2 class="title split" data-split>The house, as you’ll remember it.</h2>
+  </header>
+
+  <article class="sense sense--sight">
+    <div class="sense__k rv"><span>01</span>Sight</div>
+    <div class="sense__body">
+      <p class="sense__line rv">Golden light from morning to night, and a small lamp always glowing somewhere in the house.</p>
+      <div class="sense__strip">
+        <figure class="px rv-mask"><img src="assets/img/pool-and-pergola.jpg" alt="The pool in golden afternoon light" loading="lazy"></figure>
+        <figure class="px rv-mask"><img src="assets/img/nubia-bedroom-beaded-screen.jpg" alt="Light through a beaded screen" loading="lazy"></figure>
+        <figure class="px rv-mask"><img src="assets/img/fireplace-terrace.jpg" alt="The terrace glowing at dusk" loading="lazy"></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="sense sense--sound">
+    <div class="sense__k rv"><span>02</span>Sound</div>
+    <div class="sense__body">
+      <p class="sense__line rv">Birds in the garden, tea being poured, a soft oud somewhere inside.</p>
+      <button class="btn sense__listen rv" type="button" data-sound-toggle disabled><span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">Listen to the house</span></button>
+      <p class="sense__note rv">Tap to listen. Nothing plays on its own.</p>
+    </div>
+  </article>
+
+  <article class="sense sense--smell">
+    <div class="sense__k rv"><span>03</span>Smell</div>
+    <div class="sense__body">
+      <p class="sense__line rv">The house smells of <em>jasmine</em> from the garden, <em>fresh mint</em> from the kitchen and a trace of <em>oud</em> in the evening.</p>
+      <ul class="sense__notes rv"><li>Jasmine</li><li>Fresh mint</li><li>Oud incense</li></ul>
+    </div>
+  </article>
+
+  <article class="sense sense--taste">
+    <div class="sense__k rv"><span>04</span>Taste</div>
+    <div class="sense__body">
+      <p class="sense__line rv">Breakfast is served at a shared table, the way it would be at Hend’s.</p>
+      <div class="taste">
+        <ul class="taste__menu rv">
+          <li><b>Foul medames</b><span>slow-cooked fava beans, olive oil, cumin and lemon</span></li>
+          <li><b>Ta’ameya</b><span>Egyptian falafel, crisp outside and green inside</span></li>
+          <li><b>Feteer meshaltet</b><span>flaky layered pastry with honey and white cheese</span></li>
+          <li><b>Eggs with basterma</b><span>cooked in a small pan, straight to the table</span></li>
+          <li><b>Baladi bread, pickles and seasonal fruit</b></li>
+        </ul>
+        <div class="taste__ritual rv">
+          <svg class="taste__art" viewBox="{{VB:line-tea}}" aria-hidden="true"><use href="#line-tea"/></svg>
+          <h3>The arrival tea</h3>
+          <p>Before the keys and the paperwork, there is tea. A glass of fresh mint tea is poured for you at the door, and you are asked to sit for a moment.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="sense sense--touch">
+    <div class="sense__k rv"><span>05</span>Touch</div>
+    <div class="sense__body">
+      <div class="touch">
+        <figure class="touch__item rv"><div class="touch__img"><img src="assets/img/touch-linen.jpg" alt="Linen bedding and a soft throw" loading="lazy"></div><figcaption><b>Linen</b>Soft, washed linen on every bed.</figcaption></figure>
+        <figure class="touch__item rv" style="transition-delay:.08s"><div class="touch__img"><img src="assets/img/touch-woven.jpg" alt="A handwoven throw" loading="lazy"></div><figcaption><b>Handwoven textiles</b>Throws and rugs woven by hand.</figcaption></figure>
+        <figure class="touch__item rv" style="transition-delay:.16s"><div class="touch__img"><img src="assets/img/touch-wood.jpg" alt="Warm wood panelling" loading="lazy"></div><figcaption><b>Wood</b>Warm, honest wood you want to run a hand along.</figcaption></figure>
+        <figure class="touch__item rv" style="transition-delay:.24s"><div class="touch__img"><img src="assets/img/touch-stone.jpg" alt="A carved stone basin" loading="lazy"></div><figcaption><b>Stone</b>Cool carved stone basins, rough to the touch.</figcaption></figure>
+      </div>
+    </div>
+  </article>
 </section>
 
 <section class="hend has-deco" id="hend">
@@ -59,7 +125,6 @@
     <span class="label rv">Hend’s story</span>
     <p class="hend__story split" data-split>Her doors were rarely closed. Her table was never fully set, because there was always one more seat added. <span class="light">And no matter the hour, there was always a light left on somewhere in the house, a quiet signal that no one had to rush home alone.</span></p>
     <div class="hend__sign rv"><svg viewBox="{{VB:logo-ar}}"><use href="#logo-ar"/></svg><span class="label">Beit Hend</span></div>
+    <a class="btn hend__more rv" href="about.html">Read Hend’s full story <svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
-
-{{NEXT:rooms}}

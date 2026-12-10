@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/gatherings.html", "destination": "/about.html", "permanent": true },
+    { "source": "/gatherings", "destination": "/about.html", "permanent": true }
+  ]
+}

@@ -1,13 +1,14 @@
 Background music — one track per page. Name the files exactly:
 
-  home.mp3        -> landing page
-  house.mp3       -> The house
-  rooms.mp3       -> Rooms
-  garden.mp3      -> The garden
-  gatherings.mp3  -> Gatherings
-  stay.mp3        -> Stay
+  home.mp3     -> landing page
+  house.mp3    -> The house
+  rooms.mp3    -> Rooms
+  garden.mp3   -> The garden
+  stay.mp3     -> Stay
+  about.mp3    -> About Hend
+  contact.mp3  -> Contact us
 
-Optional: ambience.mp3 is used on any page that has no track of its own.
+Optional: ambience.mp3 plays on any page that has no track of its own.
 
 - Only use tracks you have a commercial licence for.
 - Keep each one light: 2-4 minutes, 128 kbps MP3 (about 2-4 MB). Tracks loop.

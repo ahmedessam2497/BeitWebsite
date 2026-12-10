@@ -1,0 +1,29 @@
+{{PHERO:contact}}
+
+<section class="contact has-deco" id="contact">
+  <div class="wave wave--top" style="color:var(--cream)">{{WAVE}}</div>
+  <svg class="deco deco--spin" data-speed="-0.08" style="right:-7%;top:-4%;width:clamp(260px,26vw,420px)" viewBox="{{VB:line-tray}}" aria-hidden="true"><use href="#line-tray"/></svg>
+  <svg class="deco" data-speed="0.06" style="left:-2%;bottom:6%;width:clamp(120px,10vw,170px);transform:scaleX(-1)" viewBox="{{VB:line-hudhud}}" aria-hidden="true"><use href="#line-hudhud"/></svg>
+
+  <header class="contact__head">
+    <span class="label rv">Contact us</span>
+    <h1 class="title split" data-split>We’d love to hear from you.</h1>
+    <p class="lead rv">For stays, questions or a quick hello, call or message us. For events, shoots and collaborations, write to our events team.</p>
+  </header>
+
+  <div class="contact__grid">
+    <a class="ccard rv" {{C:tel}}><span class="ccard__k">Call</span><span class="ccard__v">{{C:phone}}</span><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+    <a class="ccard rv" {{C:wa}} style="transition-delay:.08s"><span class="ccard__k">WhatsApp</span><span class="ccard__v">{{C:whatsapp}}</span><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+    <a class="ccard rv" {{C:mail}} style="transition-delay:.16s"><span class="ccard__k">General enquiries</span><span class="ccard__v">{{C:email}}</span><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+    <a class="ccard rv" {{C:events_mail}} style="transition-delay:.24s"><span class="ccard__k">Events &amp; collaborations</span><span class="ccard__v">{{C:events_email}}</span><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+
+  <div class="contact__map">
+    <div class="contact__addr rv">
+      <span class="ccard__k">Address</span>
+      <p class="title">{{C:address}}</p>
+      <a class="btn" {{C:maps}}>Get directions <svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="contact__frame rv-mask"><iframe src="{{C:map_embed}}" title="Map showing Beit Hend" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+</section>
