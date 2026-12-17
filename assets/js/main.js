@@ -407,6 +407,28 @@
     });
   }
 
+  /* ---------- Contact page: the Partner / Events forms stay hidden until their card is clicked ---------- */
+  const openForm = id => {
+    ['partner', 'events'].forEach(k => {
+      const sec = document.getElementById(k); if (sec) sec.hidden = k !== id;
+      $$('[data-open="' + k + '"]').forEach(c => c.classList.toggle('is-open', k === id));
+    });
+    const sec = document.getElementById(id);
+    if (sec) sec.querySelectorAll('.rv,.rv-mask,[data-split]').forEach(el => el.classList.add('in'));
+  };
+  if (document.getElementById('partner') || document.getElementById('events')) {
+    /* capture phase, so the section is visible before the page's own anchor scroll runs */
+    document.addEventListener('click', e => {
+      const c = e.target.closest && e.target.closest('[data-open]'); if (!c) return;
+      e.preventDefault(); e.stopPropagation();
+      openForm(c.dataset.open);
+      const sec = document.getElementById(c.dataset.open), bar = $('.pagebar'), nv = $('#nav');
+      const off = Math.max(bar ? bar.getBoundingClientRect().bottom : 0, nv ? nv.getBoundingClientRect().bottom : 0, 0) + 24;
+      requestAnimationFrame(() => scrollToY(sec.getBoundingClientRect().top + scrollY - off));
+    }, true);
+    const h = location.hash.slice(1); if (h === 'partner' || h === 'events') openForm(h);
+  }
+
   /* ---------- Partner with us (Contact page) → Google Sheet + email to the team ---------- */
   const pform = $('#partnerForm');
   if (pform) {
