@@ -19,6 +19,11 @@
         <select name="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></label>
       <label class="field"><span>Room</span>
         <select name="room" id="roomSelect"><option>Any room</option></select></label>
+      <div class="book__contact" hidden>
+        <label class="field"><span>Your name</span><input name="name" autocomplete="name"></label>
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email"></label>
+        <label class="field full"><span>Phone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel"></label>
+      </div>
       <button class="btn btn--light" type="submit">Check availability <svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
       <p class="book__note">Bookings are handled securely by Cloudbeds.</p>
     </form>

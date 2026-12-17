@@ -10,6 +10,10 @@
   // Check the exact format in Cloudbeds > Booking Engine (deep-link / URL parameters).
   // Example: 'https://hotels.cloudbeds.com/en/reservation/XXXXXX?checkin={checkin}&checkout={checkout}&adults={adults}'
   const CLOUDBEDS_URL = '';
+  /* Until Cloudbeds is connected, booking requests are saved to the "Beit Hend Website Leads" Google Sheet
+     (and emailed to hello@beiteg.com) through this Google Apps Script web app. */
+  const LEADS_URL = 'https://script.google.com/macros/s/AKfycbzESMhQ1vNglbmAJ-1n6ceP4XBpuvlqz-XAkINKVxLD7nWz4gu6zBiscXG0MgGvPn4_/exec';
+  const LEADS_EMAIL = 'hello@beiteg.com';
 
   /* ---------- Rooms content ---------- */
   const ROOMS = [
@@ -372,10 +376,32 @@
     const today = new Date().toISOString().slice(0, 10);
     form.in.min = today; form.out.min = today;
     form.in.addEventListener('change', () => { form.out.min = form.in.value; if (form.out.value && form.out.value <= form.in.value) form.out.value = ''; });
+    const note = $('.book__note', form), btn = $('button[type=submit]', form);
+    if (!CLOUDBEDS_URL) {
+      /* Booking request mode: ask for contact details and save the request. */
+      const box = $('.book__contact', form);
+      if (box) { box.hidden = false; form.name.required = true; form.email.required = true; }
+      if (btn && btn.firstChild) btn.firstChild.textContent = 'Send booking request ';
+      note.textContent = 'We will confirm availability by email or WhatsApp, usually within a day.';
+    }
     form.addEventListener('submit', e => {
       e.preventDefault();
-      const note = $('.book__note', form);
-      if (!CLOUDBEDS_URL) { note.textContent = 'Online booking is being connected. Your dates: ' + form.in.value + ' → ' + form.out.value + ', ' + form.guests.value + ' guest(s).'; return; }
+      if (!CLOUDBEDS_URL) {
+        const d = { site: 'beit', type: 'booking', name: form.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(),
+          checkin: form.in.value, checkout: form.out.value, guests: form.guests.value, room: form.room.value, source: location.pathname };
+        const thanks = () => { form.innerHTML = '<p class="lead" style="grid-column:1/-1">Thank you, ' + (d.name.split(' ')[0] || '').replace(/[<>&"]/g, '') + '. Your request for ' + d.checkin + ' → ' + d.checkout + ' is with us. We will be in touch shortly.</p>'; };
+        const fallback = () => {
+          const body = 'Name: ' + d.name + '\nEmail: ' + d.email + '\nPhone: ' + d.phone + '\nArrival: ' + d.checkin + '\nDeparture: ' + d.checkout + '\nGuests: ' + d.guests + '\nRoom: ' + d.room;
+          location.href = 'mailto:' + LEADS_EMAIL + '?subject=' + encodeURIComponent('Booking request - ' + d.name) + '&body=' + encodeURIComponent(body);
+          note.textContent = 'Please send the email that just opened, or write to ' + LEADS_EMAIL + '.';
+          btn.disabled = false;
+        };
+        if (!/^https:\/\/script\.google\.com\//.test(LEADS_URL)) { fallback(); return; }
+        btn.disabled = true; note.textContent = 'Sending…';
+        fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+          .then(thanks).catch(fallback);
+        return;
+      }
       const url = CLOUDBEDS_URL.replace('{checkin}', form.in.value).replace('{checkout}', form.out.value).replace('{adults}', form.guests.value);
       location.href = url;
     });

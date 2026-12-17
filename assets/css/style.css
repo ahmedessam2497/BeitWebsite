@@ -277,6 +277,8 @@ section{position:relative}
 .field select option{color:var(--charcoal)}
 .book__form .btn{grid-column:1/-1;justify-self:start;margin-top:14px;color:var(--sun)}
 .book__note{grid-column:1/-1;font-size:.82rem;opacity:.7}
+.book__contact{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.book__contact[hidden]{display:none}
 .book .float-art{right:-3%;top:-4%;width:clamp(150px,18vw,280px);color:rgba(241,229,145,.16)}
 
 /* ---------- Footer ---------- */
@@ -358,6 +360,7 @@ section{position:relative}
   .foot__brand{grid-column:1/-1}
   .drawer__feat{grid-template-columns:1fr}
   .book__form{grid-template-columns:1fr}
+  .book__contact{grid-template-columns:1fr}
 }
 @media (max-width:560px){
   .hero__words{justify-content:flex-start;gap:.9em}
