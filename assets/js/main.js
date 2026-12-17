@@ -10,10 +10,32 @@
   // Check the exact format in Cloudbeds > Booking Engine (deep-link / URL parameters).
   // Example: 'https://hotels.cloudbeds.com/en/reservation/XXXXXX?checkin={checkin}&checkout={checkout}&adults={adults}'
   const CLOUDBEDS_URL = '';
-  /* Until Cloudbeds is connected, booking requests are saved to the "Beit Hend Website Leads" Google Sheet
-     (and emailed to hello@beiteg.com) through this Google Apps Script web app. */
+  /* Leads go to the "Website Leads (NoMA + Beit)" Google Sheet through this Google Apps Script web app
+     (used directly only if our own /api/lead can't be reached). */
   const LEADS_URL = 'https://script.google.com/macros/s/AKfycbzESMhQ1vNglbmAJ-1n6ceP4XBpuvlqz-XAkINKVxLD7nWz4gu6zBiscXG0MgGvPn4_/exec';
   const LEADS_EMAIL = 'hello@beiteg.com';
+
+  /* Every form lead goes through sendLead(): it gets an ID, a copy is kept in this browser, and it is sent to
+     /api/lead, which saves it on our own server FIRST and then adds it to the Google Sheet and emails the team
+     (retrying automatically if the sheet is down). The browser copy is dropped once the server confirms it is
+     saved; otherwise it is re-sent on the next page view. Same ID every time, so the sheet never gets a duplicate.
+     See LEADS_BACKUP.md. */
+  const OUTBOX = 'beit-lead-outbox';
+  const obLoad = () => { try { return JSON.parse(localStorage.getItem(OUTBOX) || '[]') || []; } catch (e) { return []; } };
+  const obSave = a => { try { localStorage.setItem(OUTBOX, JSON.stringify(a)); } catch (e) {} };
+  const obDrop = id => obSave(obLoad().filter(x => x.id !== id));
+  const postLead = d => fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), keepalive: true })
+    .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || !j.ok) throw new Error('not saved'); obDrop(d.id); return j; }));
+  const sendLead = d => {
+    d.id = d.id || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    obSave(obLoad().filter(x => x.id !== d.id).concat([{ id: d.id, t: Date.now(), d }]).slice(-20));
+    return postLead(d).catch(() =>
+      fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+        .then(() => ({ ok: true, direct: true })));
+  };
+  addEventListener('load', () => setTimeout(() => obLoad().forEach(x => {
+    if (Date.now() - x.t > 30 * 864e5) obDrop(x.id); else postLead(x.d).catch(() => {});
+  }), 1500));
 
   /* ---------- Rooms content ---------- */
   const ROOMS = [
@@ -398,7 +420,7 @@
         };
         if (!/^https:\/\/script\.google\.com\//.test(LEADS_URL)) { fallback(); return; }
         btn.disabled = true; note.textContent = 'Sending…';
-        fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+        sendLead(d)
           .then(thanks).catch(fallback);
         return;
       }
@@ -445,7 +467,7 @@
         btn.disabled = false;
       };
       btn.disabled = true; note.textContent = 'Sending…';
-      fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+      sendLead(d)
         .then(done).catch(fallback);
     });
   }
@@ -466,7 +488,7 @@
         btn.disabled = false;
       };
       btn.disabled = true; note.textContent = 'Sending…';
-      fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+      sendLead(d)
         .then(done).catch(fallback);
     });
   }
