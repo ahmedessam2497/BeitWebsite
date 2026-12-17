@@ -407,6 +407,27 @@
     });
   }
 
+  /* ---------- Partner with us (Contact page) → Google Sheet + email to the team ---------- */
+  const pform = $('#partnerForm');
+  if (pform) {
+    pform.addEventListener('submit', e => {
+      e.preventDefault();
+      const d = { site: 'beit', type: 'partner', name: pform.name.value.trim(), email: pform.email.value.trim(),
+        phone: pform.phone.value.trim(), note: pform.note.value.trim(), source: location.pathname };
+      const note = $('.pform__note', pform), btn = $('button[type=submit]', pform);
+      const done = () => { pform.innerHTML = '<p class="lead" style="grid-column:1/-1">Thank you. We will be in touch within 2 business days.</p>'; };
+      const fallback = () => {
+        const body = 'Name: ' + d.name + '\nEmail: ' + d.email + '\nPhone: ' + d.phone + '\nProperty: ' + d.note;
+        location.href = 'mailto:' + LEADS_EMAIL + '?subject=' + encodeURIComponent('Partner enquiry - ' + d.name) + '&body=' + encodeURIComponent(body);
+        note.textContent = 'Please send the email that just opened, or write to ' + LEADS_EMAIL + '.';
+        btn.disabled = false;
+      };
+      btn.disabled = true; note.textContent = 'Sending…';
+      fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+        .then(done).catch(fallback);
+    });
+  }
+
   const pbActive = $('.pagebar a.is-active');
   if (pbActive) pbActive.scrollIntoView({ block: 'nearest', inline: 'center' });
 
