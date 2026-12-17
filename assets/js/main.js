@@ -428,6 +428,27 @@
     });
   }
 
+  /* ---------- Events & collaborations (Contact page) → Google Sheet "Events" tab + email to the team ---------- */
+  const eform = $('#eventsForm');
+  if (eform) {
+    eform.addEventListener('submit', e => {
+      e.preventDefault();
+      const d = { site: 'beit', type: 'event', name: eform.name.value.trim(), email: eform.email.value.trim(), phone: eform.phone.value.trim(),
+        kind: eform.kind.value, date: eform.date.value, guests: eform.guests.value, note: eform.note.value.trim(), source: location.pathname };
+      const note = $('.pform__note', eform), btn = $('button[type=submit]', eform);
+      const done = () => { eform.innerHTML = '<p class="lead" style="grid-column:1/-1">Thank you. Our events team will be in touch within 2 business days.</p>'; };
+      const fallback = () => {
+        const body = 'Name: ' + d.name + '\nEmail: ' + d.email + '\nPhone: ' + d.phone + '\nPlanning: ' + d.kind + '\nDate: ' + d.date + '\nGuests: ' + d.guests + '\nDetails: ' + d.note;
+        location.href = 'mailto:social@beiteg.com?subject=' + encodeURIComponent('Event enquiry - ' + d.name) + '&body=' + encodeURIComponent(body);
+        note.textContent = 'Please send the email that just opened, or write to social@beiteg.com.';
+        btn.disabled = false;
+      };
+      btn.disabled = true; note.textContent = 'Sending…';
+      fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+        .then(done).catch(fallback);
+    });
+  }
+
   const pbActive = $('.pagebar a.is-active');
   if (pbActive) pbActive.scrollIntoView({ block: 'nearest', inline: 'center' });
 

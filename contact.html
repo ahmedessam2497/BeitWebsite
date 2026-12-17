@@ -77,7 +77,7 @@
     <a class="ccard rv" href="#" data-ph><span class="ccard__k">Call</span><span class="ccard__v">[Phone number]</span><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
     <a class="ccard rv" href="#" data-ph style="transition-delay:.08s"><span class="ccard__k">WhatsApp</span><span class="ccard__v">[WhatsApp number]</span><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
     <a class="ccard rv" href="mailto:hello@beiteg.com" style="transition-delay:.16s"><span class="ccard__k">General enquiries</span><span class="ccard__v">hello@beiteg.com</span><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
-    <a class="ccard rv" href="mailto:events@beiteg.com" style="transition-delay:.24s"><span class="ccard__k">Events &amp; collaborations</span><span class="ccard__v">events@beiteg.com</span><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+    <a class="ccard rv" href="#events" style="transition-delay:.24s"><span class="ccard__k">Events &amp; collaborations</span><span class="ccard__v">Send an enquiry</span><span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
   </div>
 
   <div class="contact__map">
@@ -101,6 +101,24 @@
       <label class="pfield"><span>Phone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel"></label>
       <label class="pfield full"><span>Your property: location, size and rooms</span><textarea name="note" rows="3" maxlength="600" placeholder="e.g. a villa with 8 rooms in Zamalek"></textarea></label>
       <button class="btn btn--solid" type="submit">Tell us about it <svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <p class="pform__note" role="status"></p>
+    </form>
+  </div>
+  <div class="pcta" id="events">
+    <div class="pcta__text">
+      <span class="label rv">Events &amp; collaborations</span>
+      <h2 class="title split" data-split>Gather at Beit Hend.</h2>
+      <p class="lead rv">Planning a private gathering, a shoot or a brand collaboration? Tell us what you have in mind and our events team will get back to you.</p>
+    </div>
+    <form class="pform rv" id="eventsForm">
+      <label class="pfield"><span>Name</span><input name="name" autocomplete="name" required></label>
+      <label class="pfield"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label class="pfield"><span>Phone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="pfield"><span>What are you planning?</span><select name="kind"><option>Private event</option><option>Photo or film shoot</option><option>Brand collaboration</option><option>Other</option></select></label>
+      <label class="pfield"><span>Preferred date</span><input name="date" type="date"></label>
+      <label class="pfield"><span>Number of guests</span><input name="guests" type="number" min="1" inputmode="numeric"></label>
+      <label class="pfield full"><span>Tell us more</span><textarea name="note" rows="3" maxlength="800" placeholder="e.g. a dinner for 30 in the garden"></textarea></label>
+      <button class="btn btn--solid" type="submit">Send enquiry <svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
       <p class="pform__note" role="status"></p>
     </form>
   </div>

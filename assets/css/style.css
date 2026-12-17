@@ -770,6 +770,7 @@ body.is-fading{opacity:0;transition:opacity .3s ease}
 .pfield{display:flex;flex-direction:column;gap:8px;border-bottom:1px solid rgba(57,59,67,.35);padding-bottom:10px}
 .pfield.full{grid-column:1/-1}
 .pfield span{font-family:var(--f-sub);font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rust)}
+.pfield select{background:transparent;border:0;color:var(--charcoal);font:inherit;font-family:var(--f-title);font-size:1.3rem;outline:none;width:100%}
 .pfield input,.pfield textarea{background:transparent;border:0;color:var(--charcoal);font:inherit;font-family:var(--f-title);font-size:1.3rem;outline:none;width:100%;resize:vertical}
 .pform .btn{grid-column:1/-1;justify-self:start;margin-top:10px}
 .pform__note{grid-column:1/-1;font-size:.85rem;opacity:.75;min-height:1em}
